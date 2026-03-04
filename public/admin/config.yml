@@ -1,0 +1,43 @@
+backend:
+  name: github
+  repo: SEU_USUARIO/drama-site
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+i18n:
+  structure: multiple_folders
+  locales: [pt, en, es]
+  default_locale: pt
+
+collections:
+  - name: blog
+    label: Posts do Blog
+    folder: src/content/blog
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Título, name: title, widget: string, i18n: true }
+      - { label: Descrição, name: description, widget: text, i18n: true }
+      - { label: Imagem de capa, name: coverImage, widget: image }
+      - { label: Data, name: pubDate, widget: datetime }
+      - { label: Autor, name: author, widget: string }
+      - { label: Tags, name: tags, widget: list }
+      - { label: Conteúdo, name: body, widget: markdown, i18n: true }
+
+  - name: landing
+    label: Landing Pages de Séries
+    folder: src/content/landing
+    create: true
+    i18n: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Nome da Série, name: title, widget: string, i18n: true }
+      - { label: Plataforma, name: platform, widget: select, options: [ReelShort, DramaBox, Kiku, Outras] }
+      - { label: Idioma Original, name: originalLang, widget: select, options: [Korean, Chinese, Japanese, Thai] }
+      - { label: Descrição, name: description, widget: text, i18n: true }
+      - { label: Imagem, name: coverImage, widget: image }
+      - { label: URL do App, name: appUrl, widget: string }
+      - { label: Conteúdo, name: body, widget: markdown, i18n: true }
